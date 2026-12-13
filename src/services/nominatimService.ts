@@ -3,6 +3,7 @@ import type { QueryKind } from './queryNormalize';
 
 const NOMINATIM_URL = 'https://nominatim.openstreetmap.org/search';
 const APP_REFERER = 'https://github.com/manga-store-finder/app';
+const NOMINATIM_FETCH_TIMEOUT_MS = 15_000;
 
 interface NominatimItem {
   display_name: string;
@@ -71,6 +72,7 @@ export async function geocodePlace(request: GeocodeRequest): Promise<GeocodeResu
       'Accept-Language': 'en',
       Referer: APP_REFERER,
     },
+    signal: AbortSignal.timeout(NOMINATIM_FETCH_TIMEOUT_MS),
   });
 
   if (!response.ok) {

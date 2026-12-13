@@ -1,3 +1,4 @@
+import { clampSearchBounds } from '../utils/geoBounds';
 import { getCachedSearch, putCachedSearch } from './cacheService';
 import { geocodePlace } from './nominatimService';
 import { fetchMangaStores } from './overpassService';
@@ -33,20 +34,21 @@ export async function searchMangaStores(rawQuery: string): Promise<SearchResult>
     city: normalized.city,
     stateName: normalized.stateName,
   });
-  const rawStores = await fetchMangaStores(place.bbox);
+  const searchBbox = clampSearchBounds(place.bbox);
+  const rawStores = await fetchMangaStores(searchBbox);
   const stores = finalizeStoreResults(rawStores, { lat: place.lat, lon: place.lon });
 
   await putCachedSearch({
     queryKey: normalized.queryKey,
     displayName: place.displayName,
-    bbox: place.bbox,
+    bbox: searchBbox,
     stores,
   });
 
   return {
     queryKey: normalized.queryKey,
     displayName: place.displayName,
-    bbox: place.bbox,
+    bbox: searchBbox,
     stores,
     fromCache: false,
   };

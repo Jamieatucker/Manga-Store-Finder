@@ -1,5 +1,6 @@
 import type { MangaStore } from '../types/store';
 import { distanceMiles } from '../utils/distance';
+import { sanitizeHttpUrl } from '../utils/safeUrl';
 
 const UNNAMED_PATTERN = /^unnamed(\s+shop)?$/i;
 
@@ -10,7 +11,7 @@ export function isNamedStore(store: MangaStore): boolean {
 }
 
 /**
- * Drop unnamed shops, attach distance from the search origin, sort nearest-first.
+ * Drop unnamed shops, sanitize websites, attach distance from origin, sort nearest-first.
  */
 export function finalizeStoreResults(
   stores: MangaStore[],
@@ -20,6 +21,7 @@ export function finalizeStoreResults(
     .filter(isNamedStore)
     .map((store) => ({
       ...store,
+      website: sanitizeHttpUrl(store.website),
       distanceMiles: distanceMiles(origin.lat, origin.lon, store.lat, store.lon),
     }))
     .sort((a, b) => {

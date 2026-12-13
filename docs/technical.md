@@ -32,9 +32,11 @@ npm run preview  # preview production build
 4. **Relative asset paths (`./`)** — Required for GitHub Pages project sites.
 5. **TTL 14d / empty 1h** — Balances freshness vs Nominatim/Overpass etiquette.
 6. **Atomic Design folders** — Atoms → molecules → organisms under `src/components/`.
-7. **Overpass failover** — Try multiple public interpreters on 429/5xx/network errors.
+7. **Overpass failover** — Try multiple public interpreters on 429/5xx/network/soft errors; reject ban JSON and capacity pages; 30s fetch timeout.
 8. **Search debounce** — 400ms quiet period before running `searchMangaStores` to reduce API spam.
 9. **CSP** — Production CSP meta (build inject), `public/_headers` for compatible hosts, preview-server headers; relaxed in `vite dev` for HMR.
+10. **URL safety** — OSM `website` tags allowlisted to `http:`/`https:` only.
+11. **BBox clamp** — Large Nominatim city bounds are clamped before Overpass to avoid gateway timeouts.
 
 ## Design patterns
 

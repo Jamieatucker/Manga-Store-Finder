@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { Header } from './components/organisms/Header';
 import { MapView } from './components/organisms/MapView';
 import { ResultsPanel } from './components/organisms/ResultsPanel';
@@ -18,19 +18,21 @@ export default function App() {
   const [fromCache, setFromCache] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const searchGeneration = useRef(0);
 
   const runSearch = useCallback(async (query: string) => {
+    const generation = ++searchGeneration.current;
     try {
       const result = await searchMangaStores(query);
+      if (generation !== searchGeneration.current) return;
       setStores(result.stores);
       setBbox(result.bbox);
       setDisplayName(result.displayName);
       setFromCache(result.fromCache);
       setStatus(result.stores.length === 0 ? 'empty' : 'success');
-      if (result.stores.length > 0) {
-        setSelectedId(result.stores[0].id);
-      }
+      setSelectedId(result.stores.length > 0 ? result.stores[0].id : null);
     } catch (err) {
+      if (generation !== searchGeneration.current) return;
       const message = err instanceof Error ? err.message : 'Something went wrong. Please try again.';
       setError(message);
       setStatus('error');
@@ -94,7 +96,7 @@ export default function App() {
               className="underline underline-offset-2 hover:text-accent"
               href="https://www.openstreetmap.org/copyright"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
               OpenStreetMap
             </a>{' '}

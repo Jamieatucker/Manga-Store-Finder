@@ -1,5 +1,6 @@
 import type { MangaStore } from '../../types/store';
 import { formatDistanceMiles } from '../../utils/distance';
+import { sanitizeHttpUrl } from '../../utils/safeUrl';
 import { Badge } from '../atoms/Badge';
 
 interface StoreCardProps {
@@ -13,6 +14,7 @@ export function StoreCard({ store, selected, onSelect }: StoreCardProps) {
     store.distanceMiles !== null && store.distanceMiles !== undefined
       ? formatDistanceMiles(store.distanceMiles)
       : null;
+  const website = sanitizeHttpUrl(store.website);
 
   return (
     <li>
@@ -42,19 +44,19 @@ export function StoreCard({ store, selected, onSelect }: StoreCardProps) {
           <a
             href={store.osmUrl}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="underline underline-offset-2 hover:text-accent"
             onClick={(e) => e.stopPropagation()}
           >
             View on OpenStreetMap
           </a>
-          {store.website ? (
+          {website ? (
             <>
               {' · '}
               <a
-                href={store.website}
+                href={website}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="underline underline-offset-2 hover:text-accent"
                 onClick={(e) => e.stopPropagation()}
               >

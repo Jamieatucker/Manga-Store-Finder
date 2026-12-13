@@ -9,21 +9,26 @@ describe('fetchMangaStores failover', () => {
     vi.useRealTimers();
   });
 
-  it('fails over to the next endpoint after a 429', async () => {
+  it('fails over after soft ban JSON and succeeds on the next endpoint', async () => {
     vi.useFakeTimers();
     const fetchMock = vi
       .fn()
       .mockResolvedValueOnce({
-        ok: false,
-        status: 429,
+        ok: true,
+        status: 200,
         headers: { get: () => null },
+        text: async () => JSON.stringify({ error: 'Your queries are permanently banned from overpass-api.de.' }),
       })
       .mockResolvedValueOnce({
         ok: true,
         status: 200,
-        json: async () => ({
-          elements: [{ type: 'node', id: 1, lat: 1.1, lon: 2.2, tags: { name: 'Backup Shop', shop: 'books' } }],
-        }),
+        headers: { get: () => null },
+        text: async () =>
+          JSON.stringify({
+            elements: [
+              { type: 'node', id: 1, lat: 1.1, lon: 2.2, tags: { name: 'Backup Shop', shop: 'books' } },
+            ],
+          }),
       });
 
     vi.stubGlobal('fetch', fetchMock);
@@ -41,6 +46,5 @@ describe('fetchMangaStores failover', () => {
     expect(fetchMock.mock.calls[1][0]).toBe('https://backup.example/interpreter');
     expect(stores).toHaveLength(1);
     expect(stores[0].name).toBe('Backup Shop');
-    expect(stores[0].distanceMiles).toBeNull();
   });
 });

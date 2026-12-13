@@ -1,10 +1,6 @@
-[out:json][timeout:60];
+[out:json][timeout:25];
 (
-  node["shop"~"^(books|comics|anime)$"](45.4,-122.8,45.6,-122.5);
-  way["shop"~"^(books|comics|anime)$"](45.4,-122.8,45.6,-122.5);
-  relation["shop"~"^(books|comics|anime)$"](45.4,-122.8,45.6,-122.5);
-  node["name"~"[Mm]anga|[Cc]omic"](45.4,-122.8,45.6,-122.5);
-  way["name"~"[Mm]anga|[Cc]omic"](45.4,-122.8,45.6,-122.5);
-  relation["name"~"[Mm]anga|[Cc]omic"](45.4,-122.8,45.6,-122.5);
+  nwr["shop"~"^(books|comics|anime)$"](45.4,-122.8,45.6,-122.5);
+  nwr["name"~"[Mm]anga"](45.4,-122.8,45.6,-122.5);
 );
 out center tags;

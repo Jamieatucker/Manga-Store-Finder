@@ -41,6 +41,27 @@ describe('mapOverpassElements', () => {
     expect(stores).toHaveLength(1);
     expect(stores[0].name).toBe('Dup');
   });
+
+  it('sanitizes dangerous website schemes from OSM tags', () => {
+    const stores = mapOverpassElements([
+      {
+        type: 'node',
+        id: 11,
+        lat: 1,
+        lon: 2,
+        tags: { name: 'Safe Shop', website: 'javascript:alert(1)' },
+      },
+      {
+        type: 'node',
+        id: 12,
+        lat: 1,
+        lon: 2,
+        tags: { name: 'Https Shop', website: 'https://books.example/' },
+      },
+    ]);
+    expect(stores.find((s) => s.name === 'Safe Shop')?.website).toBeNull();
+    expect(stores.find((s) => s.name === 'Https Shop')?.website).toBe('https://books.example/');
+  });
 });
 
 describe('buildOverpassQuery', () => {
@@ -48,6 +69,7 @@ describe('buildOverpassQuery', () => {
     const q = buildOverpassQuery({ south: 1, west: 2, north: 3, east: 4 });
     expect(q).toContain('1,2,3,4');
     expect(q).toContain('shop');
+    expect(q).toContain('nwr');
     expect(q).toContain('[Mm]anga');
   });
 });
