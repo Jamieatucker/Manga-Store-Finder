@@ -18,11 +18,20 @@
 
 ```bash
 npm install
-npm run dev      # local Vite server
-npm run build    # production build to dist/
+npm run dev      # local Vite server (restores scripts/vite-index.html)
+npm run build    # production build to dist/ + sync Pages shell to repo root
 npm run test     # Vitest
 npm run preview  # preview production build
+npm run verify:pages  # assert index.html is a production bundle
 ```
+
+### GitHub Pages
+
+Project site: `https://jamieatucker.github.io/Manga-Store-Finder/`
+
+- Vite `base: './'` for subpath hosting.
+- `npm run build` syncs `dist/` → repo root (`index.html`, `assets/`, PWA files) so branch-based Pages serves the built app (not `./src/main.tsx`).
+- `.github/workflows/deploy-pages.yml` builds and deploys `dist/` via GitHub Actions (preferred Pages source).
 
 ## Key technical decisions
 

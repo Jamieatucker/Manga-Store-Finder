@@ -4,11 +4,15 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/use-vite-index.mjs",
     "dev": "vite",
-    "build": "tsc -p tsconfig.app.json --noEmit && vite build",
+    "prebuild": "node scripts/use-vite-index.mjs",
+    "build": "tsc -p tsconfig.app.json --noEmit && vite build && node scripts/sync-pages.mjs",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "verify:pages": "node scripts/verify-pages.mjs",
+    "pages:sync": "node scripts/sync-pages.mjs"
   },
   "dependencies": {
     "dexie": "^4.0.11",

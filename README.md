@@ -6,6 +6,8 @@
 
 Progressive web app to find local book and comic stores that sell manga by city or ZIP codes.
 
+**Live site:** [jamieatucker.github.io/Manga-Store-Finder](https://jamieatucker.github.io/Manga-Store-Finder/)
+
 ## Quick start
 
 ```bash
@@ -16,9 +18,20 @@ npm run dev
 | Script | Purpose |
 |--------|---------|
 | `npm run dev` | Local development server |
-| `npm run build` | Production build → `dist/` |
+| `npm run build` | Production build → `dist/` and sync Pages shell to repo root |
 | `npm run preview` | Preview production build |
 | `npm run test` | Run Vitest unit tests |
+| `npm run verify:pages` | Confirm root/`dist` index files are production bundles |
+
+## Deploy (GitHub Pages)
+
+The project site must serve the **Vite production build**, not `./src/main.tsx`.
+
+1. `npm run build` writes hashed assets under `assets/` and a production `index.html` at the repo root (for branch-based Pages).
+2. Push `main`. GitHub Actions (`.github/workflows/deploy-pages.yml`) also builds `dist/` and deploys it to Pages.
+3. In **Settings → Pages**, set Source to **GitHub Actions** (preferred) or **Deploy from a branch** (`main` / `/`).
+
+Vite `base` is `./` so relative asset URLs work under `/Manga-Store-Finder/`.
 
 ## Stack
 
