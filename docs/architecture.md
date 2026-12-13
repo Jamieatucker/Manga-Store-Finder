@@ -82,7 +82,7 @@ Database name: `mangaStoreFinder`
 2. `searchMangaStores(query)` normalizes input → IndexedDB lookup.
 3. On miss: Nominatim → Overpass → normalize → cache write → return.
 4. `App` updates state; `StoreList` and `MapView` render; selection syncs list ↔ marker.
-5. Production builds register `./sw.js` for app-shell offline caching.
+5. Production builds register `/Manga-Store-Finder/sw.js` for app-shell offline caching (absolute project path for GitHub Pages + iOS PWA).
 
 **Implemented (v1):** Full client path above is live under `src/`.
 
