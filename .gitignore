@@ -23,7 +23,7 @@ coverage/
 # Agent / template dirs (per project FR)
 .clinerules/
 .cursor/
-config/
+config/prompts/
 resources/
 specific_rule_files/
 tasks/
