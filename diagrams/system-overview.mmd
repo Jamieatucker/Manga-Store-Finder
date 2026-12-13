@@ -1,0 +1,11 @@
+flowchart TD
+  User[User] --> UI[SearchForm_StoreList_MapView]
+  UI --> SearchSvc[searchService]
+  SearchSvc --> Cache[IndexedDB_CacheStore]
+  Cache -->|hit_and_fresh| UI
+  Cache -->|miss_or_stale| Geo[nominatimService]
+  Geo --> Overpass[overpassService]
+  Overpass --> Cache
+  Overpass --> UI
+  MapView[MapView] --> Leaflet[Leaflet_OSM_tiles]
+  SW[sw.js] -->|cache_shell| Offline[Offline_shell]

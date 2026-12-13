@@ -1,0 +1,31 @@
+# Dependencies & build
+node_modules/
+dist/
+dist-ssr/
+*.local
+.env
+.env.*
+!.env.example
+
+# Logs & coverage
+logs/
+*.log
+npm-debug.log*
+coverage/
+.nyc_output/
+
+# Editor / OS
+.DS_Store
+*.swp
+.idea/
+.vscode/*
+
+# Agent / template dirs (per project FR)
+.clinerules/
+.cursor/
+resources/
+specific_rule_files/
+tasks/
+
+# Misc
+*.tsbuildinfo
