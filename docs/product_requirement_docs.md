@@ -35,7 +35,7 @@ Manga fans often know a title they want but not which nearby shops stock physica
 | FR-5 | U.S. city or ZIP input to find nearby stores (Nominatim `countrycodes=us`) |
 | FR-6 | IndexedDB cache keyed by city/ZIP (and bbox), TTL 14 days (1 hour if empty) |
 | FR-7 | Responsive web and mobile viewports |
-| FR-8 | PWA: `manifest.json`, `sw.js`, icons with absolute `/Manga-Store-Finder/` `start_url`/`scope` |
+| FR-8 | PWA: full HTTPS `start_url` to `.../Manga-Store-Finder/index.html`, matching scope, Apple meta tags |
 | FR-9 | At least one unit test under `tests/` |
 | FR-10 | Reference URLs and feature overview docs |
 

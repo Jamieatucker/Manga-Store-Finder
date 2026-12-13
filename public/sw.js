@@ -1,13 +1,17 @@
 /* Manga Store Finder — service worker for GitHub Pages project URL */
-const BASE = '/Manga-Store-Finder/';
-const CACHE_NAME = 'manga-store-finder-v3';
+const CACHE_NAME = 'manga-store-finder-v4';
+
+function scopeUrl(path = '') {
+  return new URL(path, self.registration.scope).href;
+}
+
 const SHELL_ASSETS = [
-  `${BASE}`,
-  `${BASE}index.html`,
-  `${BASE}manifest.json`,
-  `${BASE}logo.png`,
-  `${BASE}icon-192.png`,
-  `${BASE}icon-512.png`,
+  scopeUrl('./'),
+  scopeUrl('./index.html'),
+  scopeUrl('./manifest.json'),
+  scopeUrl('./logo.png'),
+  scopeUrl('./icon-192.png'),
+  scopeUrl('./icon-512.png'),
 ];
 
 self.addEventListener('install', (event) => {
@@ -52,7 +56,7 @@ function isNavigationRequest(request) {
 }
 
 function isAppRequest(url) {
-  return url.origin === self.location.origin && url.pathname.startsWith(BASE);
+  return url.href.startsWith(self.registration.scope);
 }
 
 self.addEventListener('fetch', (event) => {
@@ -84,7 +88,10 @@ self.addEventListener('fetch', (event) => {
         .catch(() =>
           caches
             .match(request)
-            .then((cached) => cached || caches.match(`${BASE}index.html`) || caches.match(BASE)),
+            .then(
+              (cached) =>
+                cached || caches.match(scopeUrl('./index.html')) || caches.match(scopeUrl('./')),
+            ),
         ),
     );
     return;

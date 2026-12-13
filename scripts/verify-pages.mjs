@@ -6,6 +6,10 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const indexPath = join(root, 'index.html');
 const distIndex = join(root, 'dist/index.html');
 const manifestPath = join(root, 'manifest.json');
+const distManifest = join(root, 'dist/manifest.json');
+
+const EXPECTED_START = 'https://jamieatucker.github.io/Manga-Store-Finder/index.html';
+const EXPECTED_SCOPE = 'https://jamieatucker.github.io/Manga-Store-Finder/';
 
 for (const path of [indexPath, distIndex]) {
   if (!existsSync(path)) {
@@ -21,12 +25,26 @@ for (const path of [indexPath, distIndex]) {
     console.error(`${path} missing /Manga-Store-Finder/assets/ bundles`);
     process.exit(1);
   }
+  if (!html.includes('apple-mobile-web-app-capable')) {
+    console.error(`${path} missing apple-mobile-web-app-capable (required for iOS Home Screen)`);
+    process.exit(1);
+  }
 }
 
-const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
-if (manifest.start_url !== '/Manga-Store-Finder/' || manifest.scope !== '/Manga-Store-Finder/') {
-  console.error('manifest.json start_url/scope must be absolute /Manga-Store-Finder/ for iOS PWA');
-  process.exit(1);
+for (const path of [manifestPath, distManifest]) {
+  if (!existsSync(path)) {
+    console.error(`Missing ${path}`);
+    process.exit(1);
+  }
+  const manifest = JSON.parse(readFileSync(path, 'utf8'));
+  if (manifest.start_url !== EXPECTED_START) {
+    console.error(`${path} start_url must be ${EXPECTED_START} (got ${manifest.start_url})`);
+    process.exit(1);
+  }
+  if (manifest.scope !== EXPECTED_SCOPE) {
+    console.error(`${path} scope must be ${EXPECTED_SCOPE} (got ${manifest.scope})`);
+    process.exit(1);
+  }
 }
 
-console.log('Pages verify OK: absolute project base + production bundles');
+console.log('Pages verify OK: HTTPS index.html start_url + Apple meta + production bundles');

@@ -31,7 +31,7 @@ The project site must serve the **Vite production build**, not `./src/main.tsx`.
 2. Push `main`. GitHub Actions (`.github/workflows/deploy-pages.yml`) also builds `dist/` and deploys it to Pages.
 3. In **Settings → Pages**, set Source to **GitHub Actions** (preferred) or **Deploy from a branch** (`main` / `/`).
 
-Vite `base` is `/Manga-Store-Finder/` (absolute). Manifest `start_url` / `scope` use that same path so iOS home-screen installs do not open `jamieatucker.github.io/` (404).
+Vite `base` is `/Manga-Store-Finder/`. Manifest `start_url` is the full HTTPS `.../Manga-Store-Finder/index.html` so iOS Home Screen launches do not open `jamieatucker.github.io/` (404).
 
 ## Stack
 

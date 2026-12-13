@@ -5,7 +5,7 @@ Manga Store Finder is a Progressive Web App (PWA). You can add it to your home s
 ## Before you start
 
 1. Open the live Manga Store Finder URL in your phone’s browser:  
-   `https://jamieatucker.github.io/Manga-Store-Finder/`  
+   `https://jamieatucker.github.io/Manga-Store-Finder/index.html`  
    (Safari on iPhone, Chrome on Android). Do **not** open `https://jamieatucker.github.io/` — that path is a 404.
 2. Wait until the page loads fully (map and search form visible).
 3. Use **HTTPS** (required for install prompts on most devices). Local `localhost` works for development only.
@@ -25,7 +25,7 @@ Chrome and Firefox on iOS use the same system WebKit engine; **Add to Home Scree
 **Tips**
 
 - If you do not see “Add to Home Screen,” swipe the share sheet horizontally or tap **Edit Actions** to enable it.
-- Updating the app: reopen the site in Safari after a deploy, then **delete the old Home Screen icon and add it again**. iOS stores the old `start_url`; a previous relative `./` install can open `jamieatucker.github.io/` and show GitHub’s 404 page.
+- Updating the app: reopen `.../Manga-Store-Finder/index.html` in Safari after a deploy, then **delete the old Home Screen icon and add it again**. iOS freezes the Web Clip URL at install time; an old icon can keep opening the Pages root 404 forever.
 
 ---
 
@@ -69,6 +69,6 @@ Chrome and Firefox on iOS use the same system WebKit engine; **Add to Home Scree
 |-------|-------------|
 | No Install / Add to Home Screen option | Use Safari (iOS) or Chrome (Android); confirm HTTPS; hard-refresh the page. |
 | Icon missing or old | Delete the Home Screen shortcut and add it again after a fresh visit. |
-| 404 after opening from Home Screen | Delete the icon, open `https://jamieatucker.github.io/Manga-Store-Finder/` in Safari, then Add to Home Screen again. |
+| 404 after opening from Home Screen | Delete the icon, open `https://jamieatucker.github.io/Manga-Store-Finder/index.html` in Safari (confirm the map loads), then Add to Home Screen again. |
 | Map blank after install | Allow network access; check that OSM tiles are not blocked by a VPN/content filter. |
 | Search fails offline | Expected for new searches; cached city/ZIP results may still appear if you searched them recently. |
