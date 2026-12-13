@@ -10,7 +10,7 @@ Manga Store Finder is a progressive web app that helps you locate nearby shops t
 - **Map:** Leaflet + react-leaflet with OpenStreetMap raster tiles and required attribution.
 - **Data:** Nominatim for geocoding; Overpass API for POIs (`shop=books|comics|anime` and name regexes).
 - **Cache:** Dexie/IndexedDB keyed by `city:…` or `zip:…`. Successful searches expire after **14 days**; empty results after **1 hour**.
-- **PWA:** `public/manifest.json`, `public/sw.js`, and icons use **relative `./` paths** so GitHub Pages subfolders work. Vite `base` is `./`.
+- **PWA:** `public/manifest.json`, `public/sw.js`, and icons use **absolute `/Manga-Store-Finder/` paths** so iOS Home Screen installs open the project site (not the Pages root 404). Vite `base` matches.
 - **Accessibility:** Semantic landmarks, labeled search field, keyboard-selectable store cards synced to map markers, focus styles, and contrast-minded palette.
 - **Tests:** Vitest coverage under `tests/` for query normalization, Overpass mapping, and cache TTL behavior.
 

@@ -29,7 +29,7 @@ npm run verify:pages  # assert index.html is a production bundle
 
 Project site: `https://jamieatucker.github.io/Manga-Store-Finder/`
 
-- Vite `base: './'` for subpath hosting.
+- Vite `base: '/Manga-Store-Finder/'` (absolute project path). Manifest `start_url`/`scope` match this so iOS PWAs do not resolve to the Pages root 404.
 - `npm run build` syncs `dist/` → repo root (`index.html`, `assets/`, PWA files) so branch-based Pages serves the built app (not `./src/main.tsx`).
 - `.github/workflows/deploy-pages.yml` builds and deploys `dist/` via GitHub Actions (preferred Pages source).
 

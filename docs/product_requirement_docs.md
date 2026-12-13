@@ -21,7 +21,7 @@ Manga fans often know a title they want but not which nearby shops stock physica
 1. Search by city name or postal ZIP and show nearby manga-related stores.
 2. Display results on an interactive map (pins) and an accessible list.
 3. Cache search results locally for 7–30 days (default 14 days) to protect API quotas and speed reloads.
-4. Ship as a PWA deployable under a GitHub Pages subfolder (relative asset paths).
+4. Ship as a PWA deployable under a GitHub Pages subfolder (absolute `/Manga-Store-Finder/` paths for iOS Home Screen).
 5. Meet WCAG 2.0 accessibility basics (semantic HTML, labels, contrast, keyboard use).
 
 ## Functional requirements
@@ -35,7 +35,7 @@ Manga fans often know a title they want but not which nearby shops stock physica
 | FR-5 | U.S. city or ZIP input to find nearby stores (Nominatim `countrycodes=us`) |
 | FR-6 | IndexedDB cache keyed by city/ZIP (and bbox), TTL 14 days (1 hour if empty) |
 | FR-7 | Responsive web and mobile viewports |
-| FR-8 | PWA: `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png` with `./` relative paths |
+| FR-8 | PWA: `manifest.json`, `sw.js`, icons with absolute `/Manga-Store-Finder/` `start_url`/`scope` |
 | FR-9 | At least one unit test under `tests/` |
 | FR-10 | Reference URLs and feature overview docs |
 
@@ -60,5 +60,5 @@ Manga fans often know a title they want but not which nearby shops stock physica
 
 - User can search a city or ZIP and see stores on map + list.
 - Refresh within TTL does not re-hit Overpass for the same key.
-- App installs/runs as PWA shell with relative paths.
+- App installs/runs as PWA shell with absolute project paths (avoids iOS root 404).
 - Unit tests pass; Memory Files and changelog reflect the feature.

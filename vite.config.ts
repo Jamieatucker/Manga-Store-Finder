@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import path from 'node:path';
 import { CONTENT_SECURITY_POLICY } from './src/csp';
+import { SITE_BASE_PATH } from './src/siteBase';
 
 function securityHeadersPlugin(): Plugin {
   return {
@@ -35,7 +36,9 @@ function securityHeadersPlugin(): Plugin {
 }
 
 export default defineConfig({
-  base: './',
+  // Absolute project path — required for iOS home-screen PWAs on GitHub Pages.
+  // Relative "./" start URLs resolve to jamieatucker.github.io/ (404) on install.
+  base: SITE_BASE_PATH,
   plugins: [react(), tailwindcss(), securityHeadersPlugin()],
   resolve: {
     alias: {

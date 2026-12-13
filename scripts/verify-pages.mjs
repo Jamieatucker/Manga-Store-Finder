@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const indexPath = join(root, 'index.html');
 const distIndex = join(root, 'dist/index.html');
+const manifestPath = join(root, 'manifest.json');
 
 for (const path of [indexPath, distIndex]) {
   if (!existsSync(path)) {
@@ -16,10 +17,16 @@ for (const path of [indexPath, distIndex]) {
     console.error(`${path} still references ./src/main.tsx (not Pages-ready)`);
     process.exit(1);
   }
-  if (!/\.\/assets\/index-.*\.js/.test(html)) {
-    console.error(`${path} missing hashed JS bundle under ./assets/`);
+  if (!html.includes('/Manga-Store-Finder/assets/')) {
+    console.error(`${path} missing /Manga-Store-Finder/assets/ bundles`);
     process.exit(1);
   }
 }
 
-console.log('Pages verify OK: built index.html references hashed assets');
+const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+if (manifest.start_url !== '/Manga-Store-Finder/' || manifest.scope !== '/Manga-Store-Finder/') {
+  console.error('manifest.json start_url/scope must be absolute /Manga-Store-Finder/ for iOS PWA');
+  process.exit(1);
+}
+
+console.log('Pages verify OK: absolute project base + production bundles');

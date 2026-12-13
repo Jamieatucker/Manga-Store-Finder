@@ -1,6 +1,14 @@
-/* Manga Store Finder — app-shell service worker (relative paths for GitHub Pages) */
-const CACHE_NAME = 'manga-store-finder-v2';
-const SHELL_ASSETS = ['./manifest.json', './logo.png', './icon-192.png', './icon-512.png'];
+/* Manga Store Finder — service worker for GitHub Pages project URL */
+const BASE = '/Manga-Store-Finder/';
+const CACHE_NAME = 'manga-store-finder-v3';
+const SHELL_ASSETS = [
+  `${BASE}`,
+  `${BASE}index.html`,
+  `${BASE}manifest.json`,
+  `${BASE}logo.png`,
+  `${BASE}icon-192.png`,
+  `${BASE}icon-512.png`,
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -33,6 +41,7 @@ function isApiRequest(url) {
     url.hostname.includes('nominatim.openstreetmap.org') ||
     url.hostname.includes('overpass-api.de') ||
     url.hostname.includes('overpass.kumi.systems') ||
+    url.hostname.includes('maps.mail.ru') ||
     url.hostname.includes('overpass') ||
     url.pathname.includes('/api/')
   );
@@ -40,6 +49,10 @@ function isApiRequest(url) {
 
 function isNavigationRequest(request) {
   return request.mode === 'navigate' || (request.headers.get('accept') || '').includes('text/html');
+}
+
+function isAppRequest(url) {
+  return url.origin === self.location.origin && url.pathname.startsWith(BASE);
 }
 
 self.addEventListener('fetch', (event) => {
@@ -53,28 +66,35 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // HTML / navigations: network-first so deploys are not stuck on a stale shell.
+  // Ignore requests outside the project Pages path (prevents root 404 loops).
+  if (url.origin === self.location.origin && !isAppRequest(url)) {
+    return;
+  }
+
   if (isNavigationRequest(request)) {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          if (response.ok && url.origin === self.location.origin) {
+          if (response.ok && isAppRequest(url)) {
             const clone = response.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
           }
           return response;
         })
-        .catch(() => caches.match(request).then((cached) => cached || caches.match('./index.html'))),
+        .catch(() =>
+          caches
+            .match(request)
+            .then((cached) => cached || caches.match(`${BASE}index.html`) || caches.match(BASE)),
+        ),
     );
     return;
   }
 
-  // Hashed assets / static files: cache-first with network fallback.
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;
       return fetch(request).then((response) => {
-        if (response.ok && url.origin === self.location.origin) {
+        if (response.ok && isAppRequest(url)) {
           const clone = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
         }

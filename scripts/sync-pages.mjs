@@ -19,8 +19,8 @@ if (html.includes('src/main.tsx')) {
   console.error('dist/index.html still points at src/main.tsx — build looks wrong');
   process.exit(1);
 }
-if (!html.includes('./assets/')) {
-  console.error('dist/index.html is missing ./assets/ bundles');
+if (!html.includes('/Manga-Store-Finder/assets/')) {
+  console.error('dist/index.html is missing /Manga-Store-Finder/assets/ bundles');
   process.exit(1);
 }
 
